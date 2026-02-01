@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine?</title>
+  <style>
+    :root{
+      --bg1:#ffd1dc;
+      --bg2:#ffe9f0;
+      --card:#ffffffcc;
+      --text:#111;
+      --yes:#ff3b7b;
+      --no:#f2f2f2;
+      --shadow: 0 20px 60px rgba(0,0,0,.12);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 50% 15%, var(--bg2), var(--bg1));
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .card{
+      width:min(860px, 92vw);
+      min-height:420px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+      padding:42px 28px 28px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:22px;
+    }
+
+    .cat{
+      width:86px;height:86px;
+      border-radius:50%;
+      background:#f2b07f;
+      position:relative;
+      box-shadow:0 10px 25px rgba(0,0,0,.10);
+    }
+    .cat:before,.cat:after{
+      content:"";
+      position:absolute;
+      top:-8px;
+      width:0;height:0;
+      border-left:14px solid transparent;
+      border-right:14px solid transparent;
+      border-bottom:22px solid #f2b07f;
+    }
+    .cat:before{ left:10px; transform:rotate(-10deg); }
+    .cat:after{ right:10px; transform:rotate(10deg); }
+
+    .eye{
+      width:10px;height:10px;border-radius:50%;
+      background:#111;
+      position:absolute;
+      top:34px;
+    }
+    .eye.left{ left:26px; }
+    .eye.right{ right:26px; }
+
+    .nose{
+      width:0;height:0;
+      border-left:7px solid transparent;
+      border-right:7px solid transparent;
+      border-top:10px solid #ff5a8f;
+      position:absolute;
+      top:48px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    .heart{
+      position:absolute;
+      width:18px;height:18px;
+      right:12px;top:-4px;
+      background:#ff2d6d;
+      transform:rotate(45deg);
+      border-radius:5px;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:18px;height:18px;
+      background:#ff2d6d;
+      border-radius:50%;
+    }
+    .heart:before{ left:-9px; }
+    .heart:after{ top:-9px; }
+
+    h1{
+      margin:0;
+      text-align:center;
+      font-weight:800;
+      font-size:clamp(28px,3.6vw,44px);
+    }
+
+    .buttons{
+      margin-top:6px;
+      display:flex;
+      justify-content:center;
+      position:relative;
+      width:100%;
+      height:86px;
+    }
+
+    button{
+      border:0;
+      padding:14px 34px;
+      border-radius:999px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 12px 25px rgba(0,0,0,.10);
+    }
+
+    #yesBtn{
+      background:var(--yes);
+      color:white;
+      margin-right:20px;
+    }
+
+    #noBtn{
+      background:var(--no);
+      position:absolute;
+      left:55%;
+      top:18px;
+    }
+
+    .hint{
+      font-size:14px;
+      opacity:.7;
+    }
+
+    .result{
+      display:none;
+      text-align:center;
+    }
+
+    .result h2{
+      font-size:clamp(26px,3vw,38px);
+      font-weight:900;
+      margin:0;
+    }
+
+    .result p{
+      margin-top:8px;
+      font-size:18px;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="cat">
+    <span class="heart"></span>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="nose"></div>
+  </div>
+
+  <div id="main">
+    <h1>Milena, will you be my valentine?</h1>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="hint">“No” seems a bit shy</div>
+  </div>
+
+  <div class="result" id="result">
+    <h2>Love you, Toni 💗</h2>
+    <p>Sushi?? 🍣</p>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const btnArea = document.getElementById("btnArea");
+  const main = document.getElementById("main");
+  const result = document.getElementById("result");
+
+  function moveNo(){
+    const area = btnArea.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+    const x = Math.random() * (area.width - btn.width);
+    const y = Math.random() * (area.height - btn.height);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+  }
+
+  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("mousemove", moveNo);
+  window.addEventListener("resize", moveNo);
+
+  yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    result.style.display = "block";
+  });
+
+  moveNo();
+</script>
+
+</body>
+</html>
